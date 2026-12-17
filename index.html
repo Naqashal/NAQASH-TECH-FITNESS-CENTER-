@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b10"><title>NAQASH TECH | Fitness Hub</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#080b10;--panel:#111823;--panel2:#172230;--text:#f4f7fa;--muted:#a8b4c3;--accent:#45dfbd;--line:#293747;--bad:#ff9b9b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0,#173b39 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.6 system-ui,Arial,sans-serif}.wrap{max-width:980px;margin:auto;padding:18px 14px 45px}
+.hero{padding:27px 21px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(135deg,#17252d,#10151e)}.brand{color:var(--accent);font-size:12px;letter-spacing:4px;font-weight:900}.hero h1{font-size:clamp(34px,8vw,58px);line-height:1;margin:12px 0}.hero p{color:var(--muted)}.tag{display:inline-block;border:1px solid #347568;color:var(--accent);border-radius:99px;padding:4px 10px;font-size:11px;letter-spacing:1px}
+nav{display:flex;gap:8px;overflow:auto;padding:15px 0}nav a{white-space:nowrap;text-decoration:none;color:var(--text);background:var(--panel);border:1px solid var(--line);padding:8px 12px;border-radius:10px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:17px;margin-top:13px}.card h2{font-size:20px;margin:0 0 8px}.card h3{font-size:15px;color:var(--accent);margin:0 0 7px}.muted{color:var(--muted);font-size:13px}label{display:block;color:var(--muted);font-size:13px;margin:10px 0 5px}input,select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0a1018;color:var(--text);font:inherit}button{border:0;background:var(--accent);color:#06120f;font-weight:800;padding:12px 15px;border-radius:10px;cursor:pointer;margin-top:12px}button.secondary{background:#243342;color:var(--text);border:1px solid #3a4c60}button.danger{background:#43272d;color:#ffdce0}.full{width:100%}.stat{font-size:31px;font-weight:850}.pill{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:1px}.day{border-top:1px solid var(--line);padding:11px 0}.day:first-of-type{border-top:0}ul{padding-left:20px;margin:7px 0}li{margin:4px 0}.notice{border:1px solid #4b664f;background:#17251e;color:#d9f5df;padding:12px;border-radius:12px;font-size:13px}.status{font-size:13px;margin-top:10px;color:var(--accent);overflow-wrap:anywhere}.error{color:var(--bad)}.hidden{display:none}footer{text-align:center;color:var(--muted);font-size:12px;margin-top:25px}
+</style></head>
+<body><main class="wrap">
+<header class="hero"><div class="brand">NAQASH TECH</div><h1>FITNESS<br>HUB</h1><p>Your simple fitness companion — everyday food ideas, balanced training, and personal progress.</p><span class="tag">ONLINE COMMUNITY EDITION</span></header>
+<nav><a href="#account">Account</a><a href="#profile">Profile</a><a href="#diet">Diet</a><a href="#workout">Workout</a><a href="#tracker">Progress</a></nav>
+<div class="notice">Create your own account to keep your profile and progress private. Use your own email and password. Never share your password with anyone.</div>
+
+<section id="account" class="grid">
+<div class="card"><h2>Create account</h2><label>Email</label><input id="signupEmail" type="email" autocomplete="email" placeholder="you@example.com"><label>Password</label><input id="signupPass" type="password" autocomplete="new-password" placeholder="At least 8 characters"><button class="full" onclick="signUp()">Sign up</button><p class="muted">If email confirmation is enabled, check your inbox to confirm your account.</p></div>
+<div class="card"><h2>Log in</h2><label>Email</label><input id="loginEmail" type="email" autocomplete="email" placeholder="you@example.com"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Your password"><button class="full" onclick="signIn()">Log in</button><button class="secondary full" onclick="signOut()">Log out</button><p id="authStatus" class="status" aria-live="polite">Checking connection…</p></div>
+</section>
+
+<section id="profile" class="grid">
+<div class="card"><h2>Personal profile</h2><p class="muted">Your details are saved to your signed-in account.</p>
+<label>Name / nickname</label><input id="name" placeholder="Enter your name" maxlength="30">
+<label>Current weight (kg)</label><input id="weight" type="number" min="1" max="300" value="65">
+<label>Fitness goal</label><select id="goal"><option>Build strength and fitness</option><option>General fitness</option><option>Improve stamina</option></select>
+<label>Workout time</label><select id="time"><option>Evening</option><option>Morning</option><option>Afternoon</option></select>
+<button class="full" onclick="saveProfile()">Save profile</button><p id="profileMsg" class="status" aria-live="polite">Log in to save your profile online.</p></div>
+<div class="card"><h2 id="welcome">Your dashboard</h2><div class="stat" id="weightStat">— kg</div><p class="muted">Weight is one progress measure. Strength, energy, sleep and how you feel matter too.</p><ul><li>Eat regular, satisfying meals.</li><li>Include protein foods through the day.</li><li>Choose carbs for training energy.</li><li>Allow time for recovery.</li></ul></div>
+</section>
+
+<section id="diet" class="card"><h2>Daily food guide</h2><p class="muted">Flexible, budget-friendly ideas using familiar foods. Portion sizes depend on appetite, activity and individual needs.</p><div class="grid">
+<div><h3>Breakfast</h3><ul><li>Roti or oats</li><li>Eggs, milk or dahi if available</li><li>Seasonal fruit</li></ul></div>
+<div><h3>Lunch</h3><ul><li>Roti or rice</li><li>Daal, chana, beans or chicken</li><li>Vegetables or dahi</li></ul></div>
+<div><h3>Before evening workout</h3><ul><li>Boiled potato, banana or roti</li><li>Water</li><li>Chana or dahi if hungry</li></ul></div>
+<div><h3>After workout / dinner</h3><ul><li>Roti or rice with daal/chana/eggs/chicken</li><li>Vegetables</li><li>Milk or dahi if available</li></ul></div></div>
+<div class="card" style="background:var(--panel2)"><h3>Low-cost food notes</h3>Potatoes provide energy; chana and daal provide plant protein and fibre. Include variety across the day. No single food is a complete diet.</div></section>
+
+<section id="workout" class="card"><h2>Weekly workout guide</h2><p class="muted">A balanced sample week. Choose manageable effort, learn technique with a qualified coach, and rest when needed. You do not need hard training every day.</p>
+<div class="day"><span class="pill">DAY 1</span><b> Upper body</b><br>Chest press, supported row, shoulder press, light arm exercises.</div>
+<div class="day"><span class="pill">DAY 2</span><b> Lower body</b><br>Bodyweight/goblet squat, leg press, leg curl, calf raises.</div>
+<div class="day"><span class="pill">DAY 3</span><b> Easy activity or rest</b><br>Comfortable walk and gentle mobility, or take a rest day.</div>
+<div class="day"><span class="pill">DAY 4</span><b> Upper body</b><br>Incline press, lat pulldown, cable row, lateral raises.</div>
+<div class="day"><span class="pill">DAY 5</span><b> Lower body + core</b><br>Squat variation, leg curl, calf raises, plank.</div>
+<div class="day"><span class="pill">DAY 6</span><b> Optional light full body</b><br>Technique practice or easy activity. Skip if you need recovery.</div>
+<div class="day"><span class="pill">DAY 7</span><b> Rest</b><br>Recover, eat well and sleep.</div>
+<p class="muted">Use controlled movements and comfortable resistance. Stop if you feel pain, dizziness or unusual discomfort. Avoid max lifts or training through injury.</p></section>
+
+<section id="tracker" class="grid"><div class="card"><h2>Progress journal</h2><p class="muted">Add a weekly note about strength, energy, sleep or training consistency.</p><label>Weekly note</label><input id="note" maxlength="500" placeholder="Example: learning good form, more energy..."><button class="full" onclick="addNote()">Save progress note</button><div id="notes" class="muted" aria-live="polite"></div></div><div class="card"><h2>Healthy habits</h2><ul><li>Warm up before exercise.</li><li>Drink water regularly.</li><li>Get enough sleep for your age.</li><li>Take rest days seriously.</li><li>Progress gradually; form comes first.</li></ul></div></section>
+<footer>NAQASH TECH · FITNESS HUB<br>General educational guidance, not a personal medical or nutrition prescription.</footer>
+</main>
+<script>
+const SUPABASE_URL='https://eaemohkxphhrceoomjzl.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_h79MDHlkImh5dsUrtC_BYg_YFvfNMJf';
+const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+let currentUser=null;
+const $=id=>document.getElementById(id);
+function status(msg,isError=false){$('authStatus').textContent=msg;$('authStatus').className='status'+(isError?' error':'')}
+function profileMsg(msg,isError=false){$('profileMsg').textContent=msg;$('profileMsg').className='status'+(isError?' error':'')}
+async function signUp(){const email=$('signupEmail').value.trim(),password=$('signupPass').value;if(!email||password.length<8){status('Enter a valid email and password with at least 8 characters.',true);return}const {data,error}=await client.auth.signUp({email,password});if(error){status(error.message,true);return}status(data.session?'Account created and signed in.':'Account created. Check your email if confirmation is required.');if(data.session){currentUser=data.user;await loadProfile()}}
+async function signIn(){const email=$('loginEmail').value.trim(),password=$('loginPass').value;const {data,error}=await client.auth.signInWithPassword({email,password});if(error){status(error.message,true);return}currentUser=data.user;status('Logged in as '+data.user.email);await loadProfile();await loadNotes()}
+async function signOut(){const {error}=await client.auth.signOut();if(error){status(error.message,true);return}currentUser=null;$('name').value='';$('weightStat').textContent='— kg';$('welcome').textContent='Your dashboard';$('notes').textContent='';status('Logged out. Your cloud data remains in your account.')}
+async function saveProfile(){if(!currentUser){profileMsg('Please log in first.',true);return}const row={id:currentUser.id,display_name:$('name').value.trim(),weight_kg:Number($('weight').value),goal:$('goal').value,workout_time:$('time').value,updated_at:new Date().toISOString()};if(!row.weight_kg||row.weight_kg<1||row.weight_kg>300){profileMsg('Enter a valid weight.',true);return}const {error}=await client.from('profiles').upsert(row);if(error){profileMsg(error.message,true);return}renderProfile(row);profileMsg('Profile saved securely to your account.')}
+function renderProfile(p){$('name').value=p.display_name||'';$('weight').value=p.weight_kg||65;$('goal').value=p.goal||'Build strength and fitness';$('time').value=p.workout_time||'Evening';$('weightStat').textContent=(p.weight_kg||'—')+' kg';$('welcome').textContent=p.display_name?(p.display_name+"'s dashboard"):'Your dashboard'}
+async function loadProfile(){if(!currentUser)return;const {data,error}=await client.from('profiles').select('*').eq('id',currentUser.id).maybeSingle();if(error){profileMsg(error.message,true);return}if(data)renderProfile(data);else{renderProfile({weight_kg:65,workout_time:'Evening',goal:'Build strength and fitness'});profileMsg('Add your details and save your profile.')}}
+async function addNote(){if(!currentUser){$('notes').textContent='Please log in first to save notes.';return}const content=$('note').value.trim();if(!content)return;const {error}=await client.from('progress_notes').insert({user_id:currentUser.id,note:content});if(error){$('notes').textContent=error.message;return}$('note').value='';await loadNotes()}
+async function loadNotes(){if(!currentUser)return;const {data,error}=await client.from('progress_notes').select('id,note,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(20);if(error){$('notes').textContent=error.message;return}$('notes').innerHTML=(data||[]).map(x=>'<p><b>'+new Date(x.created_at).toLocaleDateString()+'</b> — '+escapeHtml(x.note)+'</p>').join('')||'No notes yet.'}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function init(){const {data:{session}}=await client.auth.getSession();if(session){currentUser=session.user;status('Logged in as '+currentUser.email);await loadProfile();await loadNotes()}else status('Connected to Supabase. Please sign up or log in.');client.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;if(!currentUser){$('weightStat').textContent='— kg';$('welcome').textContent='Your dashboard';$('notes').textContent=''}else{status('Logged in as '+currentUser.email);setTimeout(()=>{loadProfile();loadNotes()},0)}})}
+init();
+</script></body></html>
